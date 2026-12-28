@@ -4,7 +4,7 @@ Hold a key, speak, and release it: Dictator types your words into any macOS app,
 Claude Code.
 
 - **Private**: recognition runs on your Mac. No audio leaves the computer.
-- **Live**: the text shows on the screen while you speak.
+- **Live**: the app inserts each finished sentence while you keep speaking.
 - **Three languages**: English, Russian and Ukrainian.
 - **Open source**: you build the app yourself from this repository.
 
@@ -33,10 +33,12 @@ access.
 1. Put the caret where you want the text.
 2. Hold the hotkey (Right ⌘ by default). The app mutes the sound output and listens. Waves at the top of the
    screen follow your voice.
-3. Speak. The recognized text shows below the waves.
-4. Release the hotkey. The app restores the sound and pastes the text.
+3. Speak. The recognized text shows below the waves. After a short pause, the app inserts the finished sentence
+   at the caret.
+4. Release the hotkey. The app restores the sound and inserts the rest of the text.
 
-Another key pressed while you hold the hotkey (a shortcut such as Right ⌘ + C) cancels the dictation.
+Another key pressed while you hold the hotkey (a shortcut such as Right ⌘ + C) cancels the dictation. Sentences
+already inserted stay.
 
 The Dictator window sets the hotkey (a modifier key or F1–F20) and the language. *Auto* chooses between English
 and Russian; select Ukrainian yourself. The menu bar icon opens this window and turns dictation on and off.

@@ -21,4 +21,23 @@ check ru Milena "Открой проект и запусти все тесты. 
 check auto Samantha "Please open the project and run all the tests. Then fix the first error." "run all the tests.*first error"
 check auto Milena "Открой проект и запусти все тесты. Потом исправь первую ошибку." "запусти все тесты.*первую ошибку"
 check uk Lesya "Відкрий проект і запусти всі тести." "всі тести"
+
+# Finished sentences must arrive during the audio, and the parts must join into the same text.
+check_live() { # language, voice, phrase, expected number of early parts, expected words (regular expression)
+  local file=".tmp/speech-live-$1-$2.aiff"
+  say -v "$2" -o "$file" "$3"
+  local output result parts
+  output=$(.build/release/transcribe-file vendor/models "$file" "$1")
+  result=$(grep '^= ' <<<"$output")
+  parts=$(grep -c '^+ ' <<<"$output" || true)
+  if [ "$parts" -ge "$4" ] && grep -qiE "$5" <<<"$result"; then echo "ok   live $1 $2: ${result#= }"; else echo "FAIL live $1 $2 ($parts parts): ${result#= }"; failed=1; fi
+  grep '^+ ' <<<"$output" || true
+}
+
+en="Please open the project and run all the tests. [[slnc 1000]] Then fix the first error in the logs. [[slnc 1000]] After that, write a short report."
+ru="Открой проект и запусти все тесты. [[slnc 1000]] Потом исправь первую ошибку в логах. [[slnc 1000]] После этого напиши короткий отчёт."
+check_live en Samantha "$en" 2 "all the tests\\. Then fix.*logs\\. After that"
+check_live ru Milena "$ru" 2 "все тесты\\. Потом исправь.*логах\\. После этого"
+check_live auto Samantha "$en" 2 "all the tests\\. Then fix.*logs\\. After that"
+check_live auto Milena "$ru" 2 "все тесты\\. Потом исправь.*логах\\. После этого"
 exit $failed

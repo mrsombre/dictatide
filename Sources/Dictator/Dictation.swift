@@ -29,11 +29,13 @@ final class Dictation: ObservableObject {
     /// True while the settings window waits for a new hotkey.
     @Published private(set) var isChoosingHotkey = false { didSet { updateMonitor() } }
 
-    /// One press of the hotkey. Every property is used on `speechQueue` only, except `microphone` (`audioQueue`).
+    /// One press of the hotkey. Every property is used on `speechQueue` only,
+    /// except `microphone` (`audioQueue`) and `isCancelled` (main queue).
     private final class Recording {
         var microphone: Microphone?
         var transcription: Transcription?
         var error: Error?
+        var isCancelled = false
     }
 
     let voiceLevel = VoiceLevel()
@@ -80,9 +82,10 @@ final class Dictation: ObservableObject {
         }
     }
 
-    /// Stops a dictation in progress and gives the sound back.
+    /// Stops a dictation in progress and gives the sound back. Sentences already inserted stay.
     func cancel() {
         guard let recording = current else { return }
+        recording.isCancelled = true
         current = nil
         phase = .idle
         audioQueue.async { recording.microphone?.stop() }
@@ -160,9 +163,10 @@ final class Dictation: ObservableObject {
     private func recognize(_ samples: [Float], in recording: Recording) {
         guard recording.error == nil else { return }
         do {
-            guard let text = try recording.transcription?.push(samples) else { return }
+            guard let progress = try recording.transcription?.push(samples) else { return }
             DispatchQueue.main.async {
-                if self.current === recording { self.preview = text }
+                if self.current === recording { self.preview = progress.preview }
+                if !recording.isCancelled { Paster.paste(progress.ready) }
             }
         } catch {
             recording.error = error
@@ -194,7 +198,7 @@ final class Dictation: ObservableObject {
         if current == nil { phase = .idle }
         switch result {
         case .success(let text):
-            if !text.isEmpty { Paster.paste(text) }
+            Paster.paste(text)
         case .failure(let error):
             message = error.localizedDescription
         }

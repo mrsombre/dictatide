@@ -1,4 +1,5 @@
 // Runs a sound file through the same recognition as the app, in 100 ms pieces.
+// Prints "…" for the preview, "+" for finished sentences during the audio, "=" for the whole text.
 import AVFoundation
 import DictatorCore
 
@@ -19,15 +20,20 @@ let samples = Resampler().convert(buffer)
 
 let transcription = try Transcription(models: models, language: language)
 var last = ""
+var result = ""
 let pushTime = try clock.measure {
     for start in stride(from: 0, to: samples.count, by: 1600) {
-        if let text = try transcription.push(Array(samples[start..<min(start + 1600, samples.count)])), text != last {
-            last = text
-            print("… \(text)")
+        guard let progress = try transcription.push(Array(samples[start..<min(start + 1600, samples.count)])) else { continue }
+        if progress.preview != last {
+            last = progress.preview
+            print("… \(last)")
+        }
+        if !progress.ready.isEmpty {
+            result += progress.ready
+            print("+ \(Double(start + 1600) / 16000)s:\(progress.ready)")
         }
     }
 }
-var result = ""
-let finishTime = try clock.measure { result = try transcription.finish() }
+let finishTime = try clock.measure { result += try transcription.finish() }
 print("= \(result)")
 print("audio \(Double(samples.count) / 16000)s, streaming \(pushTime), finish \(finishTime)")

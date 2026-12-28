@@ -41,8 +41,8 @@ This is broad access, so here is what the code does with it:
   store or log them. See [`HotkeyMonitor.swift`](../Sources/Dictator/HotkeyMonitor.swift).
 - **Microphone**: the app records only while you hold the hotkey and for 0.2 seconds after. The audio stays
   in memory and is not written to disk.
-- **Clipboard**: the app puts the recognized text on the clipboard, sends ⌘V and restores the earlier
-  content after 0.7 seconds. See [`Paster.swift`](../Sources/Dictator/Paster.swift).
+- **Clipboard**: for each finished part of the text, the app puts the part on the clipboard and sends ⌘V. It
+  restores the earlier content 0.7 seconds after the last part. See [`Paster.swift`](../Sources/Dictator/Paster.swift).
 - **Network**: the app has no network code. Only the build downloads files.
 
 ## Problems
