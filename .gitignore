@@ -1,0 +1,11 @@
+.DS_Store
+.idea
+.vscode
+
+/.claude/settings.local.json
+
+/.build/
+/.tmp/
+/.scratch/
+/vendor/
+/dist/
