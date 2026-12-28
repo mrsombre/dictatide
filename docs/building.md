@@ -35,7 +35,7 @@ make install
 
 The first build does these steps:
 
-1. `scripts/vendor.sh` downloads the TinyASR sources and three model files (about 40 MB) from
+1. `scripts/vendor.sh` downloads the TinyASR sources and seven model files (about 180 MB) from
    [dkaraush/tinyasr](https://github.com/dkaraush/tinyasr) at a pinned commit.
 2. Cargo builds TinyASR as a static library.
 3. Swift Package Manager builds the app and links the library.
@@ -65,6 +65,7 @@ make install
 `make test` needs the macOS voices Samantha (English), Milena (Russian) and Lesya (Ukrainian).
 `say -v '?'` lists the installed voices. Download a missing voice in System Settings → Accessibility,
 in the voice settings for spoken content.
+The tests for the other languages run when the corresponding macOS voices are available.
 
 To recognize your own sound file, build the app and run:
 
@@ -72,7 +73,7 @@ To recognize your own sound file, build the app and run:
 .build/release/transcribe-file vendor/models <audio-file> auto
 ```
 
-The last argument is `auto`, `en`, `ru` or `uk`.
+Use `auto`, `en`, `ru`, `uk`, `de`, `fr`, `it`, `es`, `pt`, `ja`, `zh-Hans` or `zh-Hant` as the last argument.
 
 ## Signing
 

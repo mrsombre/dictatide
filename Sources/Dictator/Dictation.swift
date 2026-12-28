@@ -5,7 +5,7 @@ import DictatorCore
 
 /// The state of the app: settings, permissions and the current dictation.
 final class Dictation: ObservableObject {
-    enum Phase { case loading, idle, listening, transcribing }
+    enum Phase { case loading, unavailable, idle, listening, transcribing }
 
     @Published private(set) var phase = Phase.loading
     @Published private(set) var preview = ""
@@ -19,7 +19,7 @@ final class Dictation: ObservableObject {
             updateMonitor()
         }
     }
-    @Published var language: Language { didSet { defaults.set(language.rawValue, forKey: "language") } }
+    @Published private(set) var language: Language
     @Published var hotkey: Hotkey {
         didSet {
             defaults.set(hotkey.keyCode, forKey: "hotkey")
@@ -68,16 +68,26 @@ final class Dictation: ObservableObject {
         // macOS sends no notification when the user changes a permission.
         Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { [weak self] _ in self?.checkPermissions() }
 
+        loadLanguage(language)
+    }
+
+    func loadLanguage(_ selection: Language) {
+        guard current == nil, phase != .transcribing else { return }
+        phase = .loading
+        message = nil
+        let directory = Bundle.main.resourceURL!.appendingPathComponent("models")
         speechQueue.async {
-            let result = Result { try SpeechModels(directory: Bundle.main.resourceURL!.appendingPathComponent("models")) }
+            let result = Result { try SpeechModels(directory: directory, language: selection) }
             DispatchQueue.main.async {
                 switch result {
                 case .success(let models):
                     self.models = models
-                    self.phase = .idle
+                    self.language = selection
+                    self.defaults.set(selection.rawValue, forKey: "language")
                 case .failure(let error):
                     self.message = error.localizedDescription
                 }
+                self.phase = self.models == nil ? .unavailable : .idle
             }
         }
     }
@@ -136,9 +146,8 @@ final class Dictation: ObservableObject {
     }
 
     private func begin() {
-        guard let models, hasMicrophone else { return }
+        guard phase != .loading, let models, hasMicrophone else { return }
         let recording = Recording()
-        let language = language
         current = recording
         voiceLevel.reset()
         phase = .listening
@@ -146,7 +155,7 @@ final class Dictation: ObservableObject {
         message = muter.mute() ? nil : "This output device has no mute control"
 
         speechQueue.async {
-            do { recording.transcription = try Transcription(models: models, language: language) }
+            do { recording.transcription = try Transcription(models: models) }
             catch { recording.error = error }
         }
         audioQueue.async {
@@ -195,7 +204,7 @@ final class Dictation: ObservableObject {
     }
 
     private func deliver(_ result: Result<String, Error>) {
-        if current == nil { phase = .idle }
+        if current == nil, phase == .transcribing { phase = .idle }
         switch result {
         case .success(let text):
             Paster.paste(text)

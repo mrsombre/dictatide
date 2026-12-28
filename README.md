@@ -5,7 +5,8 @@ Claude Code.
 
 - **Private**: recognition runs on your Mac. No audio leaves the computer.
 - **Live**: the app inserts each finished sentence while you keep speaking.
-- **Three languages**: English, Russian and Ukrainian.
+- Dictator supports **ten languages** including English, Russian, Ukrainian, German, French, Italian, Spanish, Portuguese,
+  Japanese and Chinese (Simplified or Traditional).
 - **Open source**: you build the app yourself from this repository.
 
 ## Quick start
@@ -19,7 +20,7 @@ cd dictator
 make install
 ```
 
-The first build downloads about 40 MB. Then the app starts from `/Applications` and asks for two permissions:
+The first build downloads about 180 MB. Then the app starts from `/Applications` and asks for two permissions:
 
 - **Microphone**: to record your speech.
 - **System & App Protection Override** (macOS 27.3 and later) or **Accessibility** (earlier versions): to see
@@ -41,7 +42,7 @@ Another key pressed while you hold the hotkey (a shortcut such as Right ⌘ + C)
 already inserted stay.
 
 The Dictator window sets the hotkey (a modifier key or F1–F20) and the language. *Auto* chooses between English
-and Russian; select Ukrainian yourself. The menu bar icon opens this window and turns dictation on and off.
+and Russian. Select other languages manually. The menu bar icon opens this window and turns dictation on and off.
 
 ## Documentation
 

@@ -6,14 +6,14 @@ cd "$(dirname "$0")/.."
 
 COMMIT=39021c5372df3d311c9968583c60331e03ab097b
 SRC=vendor/tinyasr
-MODELS=(en-ru-uk.tzf silero_vad.onnx tinylid.bin)
+MODELS=(en-ru-uk.tzf fr-de.tzf en-es-it-pt.tzf ja.tzf zh.tzf silero_vad.onnx tinylid.bin)
 
 if [ ! -d "$SRC/.git" ]; then
   git init -q "$SRC"
   git -C "$SRC" remote add origin https://github.com/dkaraush/tinyasr.git
 fi
+git -C "$SRC" sparse-checkout set --no-cone /Cargo.toml /LICENSE /README.md /src/ /include/ "${MODELS[@]/%/.gz}"
 if [ "$(git -C "$SRC" rev-parse -q --verify HEAD || true)" != "$COMMIT" ]; then
-  git -C "$SRC" sparse-checkout set --no-cone /Cargo.toml /LICENSE /README.md /src/ /include/ "${MODELS[@]/%/.gz}"
   git -C "$SRC" fetch -q --depth 1 --filter=blob:none origin "$COMMIT"
   git -C "$SRC" checkout -q --detach "$COMMIT"
 fi

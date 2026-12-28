@@ -18,6 +18,10 @@ The build uses these files from the `models/` directory of TinyASR:
 
 | File | Purpose |
 |---|---|
+| `fr-de.tzf` | French and German |
+| `en-es-it-pt.tzf` | Spanish, Italian and Portuguese |
+| `ja.tzf` | Japanese |
+| `zh.tzf` | Chinese with Simplified or Traditional characters |
 | `en-ru-uk.tzf` | speech recognition in English, Russian and Ukrainian |
 | `tinylid.bin` | language detection |
 | `silero_vad.onnx` | voice detection, from [Silero VAD](https://github.com/snakers4/silero-vad) (MIT) |

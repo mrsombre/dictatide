@@ -5,20 +5,23 @@ import DictatorCore
 
 let arguments = CommandLine.arguments
 guard arguments.count >= 3 else {
-    print("Usage: transcribe-file <models-dir> <audio-file> [auto|en|ru|uk]")
+    print("Usage: transcribe-file <models-dir> <audio-file> [language-code]")
     exit(1)
 }
 
 let clock = ContinuousClock()
-let models = try SpeechModels(directory: URL(fileURLWithPath: arguments[1]))
-let language = arguments.count > 3 ? Language(rawValue: arguments[3])! : .auto
+guard let language = Language(rawValue: arguments.count > 3 ? arguments[3] : "auto") else {
+    print("Supported codes: " + Language.allCases.map { $0.id }.joined(separator: ", "))
+    exit(1)
+}
+let models = try SpeechModels(directory: URL(fileURLWithPath: arguments[1]), language: language)
 
 let file = try AVAudioFile(forReading: URL(fileURLWithPath: arguments[2]))
 let buffer = AVAudioPCMBuffer(pcmFormat: file.processingFormat, frameCapacity: AVAudioFrameCount(file.length))!
 try file.read(into: buffer)
 let samples = Resampler().convert(buffer)
 
-let transcription = try Transcription(models: models, language: language)
+let transcription = try Transcription(models: models)
 var last = ""
 var result = ""
 let pushTime = try clock.measure {

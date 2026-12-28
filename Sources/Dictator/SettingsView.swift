@@ -25,9 +25,10 @@ struct SettingsView: View {
                 }
                 .help("A modifier key or F1–F20. Esc cancels.")
             }
-            Picker("Language", selection: $dictation.language) {
+            Picker("Language", selection: Binding(get: { dictation.language }, set: dictation.loadLanguage)) {
                 ForEach(Language.allCases) { Text($0.title).tag($0) }
             }
+            .disabled(![.idle, .unavailable].contains(dictation.phase) || dictation.isChoosingHotkey)
 
             if !dictation.hasAccessibility {
                 permission(Self.accessibilityName, "To see the hotkey and paste the text", pane: "Privacy_Accessibility")
@@ -58,6 +59,7 @@ struct SettingsView: View {
         if !dictation.hasAccessibility || !dictation.hasMicrophone { return "Needs permission" }
         switch dictation.phase {
         case .loading: return "Loading the speech model…"
+        case .unavailable: return "Select another language"
         case .idle: return "Hold \(dictation.hotkey.name) and speak"
         case .listening: return "Listening…"
         case .transcribing: return "Transcribing…"

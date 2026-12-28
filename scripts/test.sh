@@ -22,6 +22,25 @@ check auto Samantha "Please open the project and run all the tests. Then fix the
 check auto Milena "Открой проект и запусти все тесты. Потом исправь первую ошибку." "запусти все тесты.*первую ошибку"
 check uk Lesya "Відкрий проект і запусти всі тести." "всі тести"
 
+# These extra voices are optional on macOS.
+voices=$(say -v '?')
+check_voice() {
+  if grep -q "^$2 " <<<"$voices"; then
+    check "$@"
+  else
+    echo "skip $1: install the $2 voice to test this language"
+  fi
+}
+
+check_voice de Anna "Guten Morgen. Heute ist ein schöner Tag." "schöner Tag"
+check_voice fr Thomas "Bonjour, je voudrais réserver une table pour deux personnes." "deux personnes"
+check_voice it Alice "Buongiorno, vorrei prenotare un tavolo per due persone." "due persone"
+check_voice es Mónica "Buenos días. Quiero reservar una mesa para dos personas." "dos personas"
+check_voice pt Luciana "Bom dia. Quero reservar uma mesa para duas pessoas." "duas pessoas"
+check_voice ja Kyoko "こんにちは。今日はとてもいい天気ですね。" "天気"
+check_voice zh-Hans Tingting "你好，今天天气很好，我们一起去公园散步吧。" "公园"
+check_voice zh-Hant Meijia "你好，今天天氣很好，我們一起去公園散步吧。" "公園"
+
 # Finished sentences must arrive during the audio, and the parts must join into the same text.
 check_live() { # language, voice, phrase, expected number of early parts, expected words (regular expression)
   local file=".tmp/speech-live-$1-$2.aiff"

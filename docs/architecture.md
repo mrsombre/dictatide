@@ -33,4 +33,5 @@ audio and tries again each second until the result is reliable. Before it pastes
 the language again on the longer recording. If the first result was wrong, it recognizes the recording again in
 the correct language. After the first paste the language stays the same until the end of the dictation.
 
-Ukrainian is not part of *Auto*. Select it in the settings.
+Select other languages in Settings. Dictator loads the selected model in the background.
+The app saves the selection after the model loads.

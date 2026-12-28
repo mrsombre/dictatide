@@ -25,7 +25,6 @@ public final class Transcription {
     }
 
     private let models: SpeechModels
-    private let language: Language
     private var session: OpaquePointer?
     private var sessionLanguage: String?
     private var committed: [Event.Word] = []
@@ -38,9 +37,9 @@ public final class Transcription {
     private var recording: [Float] = []
     private var nextDetection = sampleRate * 3 / 2
 
-    public init(models: SpeechModels, language: Language) throws {
+    public init(models: SpeechModels) throws {
         self.models = models
-        self.language = language
+        let language = models.language
         isLanguageFinal = language != .auto
         if language != .auto { try start(language.rawValue) }
     }
