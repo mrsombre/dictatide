@@ -1,43 +1,63 @@
-# dictator
+# Dictator
 
-Transcribe for AI: a macOS app that turns speech into text at the caret of any app,
-for example the input of Claude Code.
+Hold a key, speak, and release it: Dictator types your words into any macOS app, for example the input of
+Claude Code.
 
-1. Hold the hotkey (Right ⌘ by default). The app mutes the sound output and listens; waves below the
-   camera follow your voice.
-2. Speak. The recognized text shows below the waves.
-3. Release the hotkey. The app puts the sound back and pastes the text into the focused app.
+- **Private**: recognition runs on your Mac. No audio leaves the computer.
+- **Live**: the text shows on the screen while you speak.
+- **Three languages**: English, Russian and Ukrainian.
+- **Open source**: you build the app yourself from this repository.
 
-A key pressed while the hotkey is held (a shortcut such as Right ⌘ + C) cancels the dictation.
+## Quick start
 
-Recognition runs on this Mac with [TinyASR](https://huggingface.co/TelegramMessenger/TinyASR)
-(English, Russian, Ukrainian). No audio leaves the computer.
+You need an Apple Silicon Mac, [Rust](https://rustup.rs) and the Xcode Command Line Tools with the macOS 27.3
+SDK or later. The app runs on macOS 14 and later.
 
-## Build
+```bash
+git clone https://github.com/warm-vibes/dictator.git
+cd dictator
+make install
+```
 
-Needs macOS 14 on Apple Silicon, the Xcode Command Line Tools and Rust.
+The first build downloads about 40 MB. Then the app starts from `/Applications` and asks for two permissions:
 
-| Command | Does |
-|---|---|
-| `make run` | builds `dist/Dictator.app` and starts it |
-| `make install` | builds the app, copies it to `/Applications` and starts it |
-| `make test` | speaks phrases with macOS voices (Samantha, Milena, Lesya) and checks the recognized text |
-| `make stop` | quits the app |
+- **Microphone**: to record your speech.
+- **System & App Protection Override** (macOS 27.3 and later) or **Accessibility** (earlier versions): to see
+  the hotkey in every app and to paste the text.
 
-The first build downloads the TinyASR sources and models (about 40 MB) at the commit pinned in
-`scripts/vendor.sh`.
+[Permissions](docs/permissions.md) gives the steps for each macOS version and says what the app does with this
+access.
 
-## Permissions
+## Use
 
-- **Microphone**: to record speech.
-- **System & App Protection Override** (macOS 27.3 and later) or **Accessibility** (earlier versions): to
-  see the hotkey in every app and to send ⌘V. On macOS 27.3 add the app with **+** and choose
-  *Override System Protections*; access to single apps is not enough.
+1. Put the caret where you want the text.
+2. Hold the hotkey (Right ⌘ by default). The app mutes the sound output and listens. Waves at the top of the
+   screen follow your voice.
+3. Speak. The recognized text shows below the waves.
+4. Release the hotkey. The app restores the sound and pastes the text.
 
-The app is signed ad hoc, and its signing requirement checks only the bundle identifier. macOS then
-keeps the permissions after a rebuild, but any app with the same identifier gets them too. To close
-this gap, sign with a certificate and remove `--requirements` from the `Makefile`.
+Another key pressed while you hold the hotkey (a shortcut such as Right ⌘ + C) cancels the dictation.
+
+The Dictator window sets the hotkey (a modifier key or F1–F20) and the language. *Auto* chooses between English
+and Russian; select Ukrainian yourself. The menu bar icon opens this window and turns dictation on and off.
+
+## Documentation
+
+- [Build](docs/building.md): requirements, commands, tests, signing, update and uninstall
+- [Permissions](docs/permissions.md): how to give access, and what the app does with it
+- [Architecture](docs/architecture.md): how the app works
+- [Third-party software](docs/third-party.md): TinyASR sources, models and licenses
+
+## Contributing
+
+Report bugs and propose changes in [GitHub Issues](https://github.com/warm-vibes/dictator/issues). For a bug,
+include the macOS version, the selected language and the steps that cause it. Before you open a pull request,
+run `make test`.
 
 ## License
 
-TinyASR is GPL-3.0 and is linked into the app, so a distributed build must follow GPL-3.0.
+The source code of Dictator has the [MIT license](LICENSE).
+
+Speech recognition uses [TinyASR](https://github.com/dkaraush/tinyasr) (GPL-3.0-or-later), which the build
+downloads and links into the app. If you give a built app to other people, you must follow GPL-3.0. See
+[Third-party software](docs/third-party.md).

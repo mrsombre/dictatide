@@ -1,0 +1,31 @@
+# Architecture
+
+The app is a Swift package. Speech recognition comes from [TinyASR](third-party.md), a Rust library that
+the app calls through its C API.
+
+| Target | Role |
+|---|---|
+| `Dictator` | the app: hotkey, microphone, windows, paste |
+| `DictatorCore` | recognition: audio conversion, language detection, text assembly |
+| `CTinyASR` | makes the C headers of TinyASR available to Swift and links the library |
+| `transcribe-file` | a command that recognizes a sound file; `make test` uses it |
+
+## One dictation
+
+1. `HotkeyMonitor` sees the press of the hotkey.
+2. `OutputMuter` mutes the default output device.
+3. `Microphone` records, and `Resampler` converts the audio to 16 kHz mono.
+4. `Transcription` sends the audio to TinyASR and returns the text recognized so far. `PreviewPanel` shows
+   this text, and `WavesPanel` shows the voice level.
+5. The release of the hotkey stops the recording 0.2 seconds later, and the earlier sound state returns.
+6. `Paster` pastes the final text into the focused app.
+
+Another key pressed while the hotkey is held cancels the dictation.
+
+## Language detection
+
+The *Auto* language chooses between English and Russian. The app detects the language after 1.5 seconds of
+audio and tries again each second until the result is reliable. At the end it checks the language on the
+full recording. If the first result was wrong, it recognizes the recording again in the correct language.
+
+Ukrainian is not part of *Auto*. Select it in the settings.

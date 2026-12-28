@@ -1,0 +1,55 @@
+# Permissions
+
+Dictator needs two macOS permissions. It asks for both at the first start. The Dictator window lists
+each missing permission with an **Allow…** button that opens System Settings.
+
+| Permission | Why the app needs it |
+|---|---|
+| **Microphone** | to record your speech while you hold the hotkey |
+| **System & App Protection Override** (macOS 27.3 and later) or **Accessibility** (earlier versions) | to see the hotkey in every app and to send ⌘V |
+
+## Give the permissions
+
+Install the app first: see [Build Dictator](building.md).
+
+### Microphone
+
+1. Click **Allow** in the macOS dialog.
+2. If you closed the dialog, open System Settings → Privacy & Security → Microphone and turn on Dictator.
+
+### macOS 27.3 and later: System & App Protection Override
+
+1. Click **Allow…** in the Dictator window.
+2. Add `/Applications/Dictator.app` with **+**.
+3. Choose *Override System Protections*.
+
+Access to single apps is not enough, because the hotkey must work in every app.
+
+### Earlier versions: Accessibility
+
+1. Click **Allow…** in the Dictator window.
+2. Turn on Dictator in the list. If the list does not show it, add `/Applications/Dictator.app` with **+**.
+
+The app checks the permissions every two seconds. When both are granted, the window shows
+"Hold Right ⌘ and speak".
+
+## What the app does with this access
+
+This is broad access, so here is what the code does with it:
+
+- **Keyboard**: the app receives key events from every app. It compares them with the hotkey and does not
+  store or log them. See [`HotkeyMonitor.swift`](../Sources/Dictator/HotkeyMonitor.swift).
+- **Microphone**: the app records only while you hold the hotkey and for 0.2 seconds after. The audio stays
+  in memory and is not written to disk.
+- **Clipboard**: the app puts the recognized text on the clipboard, sends ⌘V and restores the earlier
+  content after 0.7 seconds. See [`Paster.swift`](../Sources/Dictator/Paster.swift).
+- **Network**: the app has no network code. Only the build downloads files.
+
+## Problems
+
+**The window shows "Needs permission" after you gave access.** Remove Dictator from the list in System
+Settings, add `/Applications/Dictator.app` again and restart the app. On macOS 27.3 and later, check that
+you chose *Override System Protections* and not access to single apps.
+
+**The window shows "This output device has no mute control".** Dictation works, but the app cannot mute this
+output device. Sound from the speakers can reach the microphone.
