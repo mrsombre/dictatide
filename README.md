@@ -1,0 +1,2 @@
+# dictator
+Transcribe for AI
