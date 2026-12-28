@@ -13,6 +13,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         window = NSWindow(contentViewController: NSHostingController(rootView: SettingsView(dictation: dictation)))
         window.title = "Dictator"
+        window.titleVisibility = .hidden
+        window.titlebarAppearsTransparent = true
         window.styleMask = [.titled, .closable]
         window.isReleasedWhenClosed = false
         window.center()
