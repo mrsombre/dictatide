@@ -2,7 +2,7 @@ APP := dist/Dictator.app
 VENDOR := vendor/.stamp
 IDENTITY ?= -
 
-.PHONY: build run stop test
+.PHONY: build run install stop test
 
 build: $(VENDOR)
 	swift build -c release
@@ -20,6 +20,11 @@ $(VENDOR): scripts/vendor.sh
 
 run: build stop
 	open $(APP)
+
+# Puts the app in the list of applications (Launchpad, Spotlight, Finder) and starts it from there.
+install: build stop
+	ditto $(APP) /Applications/Dictator.app
+	open /Applications/Dictator.app
 
 stop:
 	@if pgrep -xq Dictator; then \

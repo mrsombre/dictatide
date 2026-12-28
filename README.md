@@ -20,6 +20,7 @@ Needs macOS 14 on Apple Silicon, the Xcode Command Line Tools and Rust.
 | Command | Does |
 |---|---|
 | `make run` | builds `dist/Dictator.app` and starts it |
+| `make install` | builds the app, copies it to `/Applications` and starts it |
 | `make test` | speaks phrases with macOS voices (Samantha, Milena, Lesya) and checks the recognized text |
 | `make stop` | quits the app |
 
