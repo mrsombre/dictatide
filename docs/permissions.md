@@ -2,6 +2,10 @@
 
 Dictator needs two macOS permissions. It asks for both at the first start. The Dictator window lists
 each missing permission with an **Allow…** button that opens System Settings.
+Click **?** in the Dictator window to see the steps and the current permissions.
+Select **Hotkey and paste** or **Microphone**. Each **Allow…** button opens the matching instructions.
+The help window stays visible while you use System Settings. Drag the header to move the window.
+Click **×** to close the help window.
 
 | Permission | Why the app needs it |
 |---|---|
@@ -20,8 +24,13 @@ Install the app first: see [Build Dictator](building.md).
 ### macOS 27.3 and later: System & App Protection Override
 
 1. Click **Allow…** in the Dictator window.
-2. Add `/Applications/Dictator.app` with **+**.
-3. Choose *Override System Protections*.
+2. Click **+** below the list.
+3. Select **Dictator** under **Recently Requested**. If Dictator is missing, use **Choose App…**
+   to open `/Applications/Dictator.app`.
+4. Check that the dialog names Dictator. Choose **Override System Protections** only if you trust this copy.
+5. Review each permission in the next dialog. Scroll down to see the full list.
+6. If you agree, click **OK** next to each permission, one at a time.
+7. After you confirm every item, click **Allow System & App Protection Override**.
 
 Access to single apps is not enough, because the hotkey must work in every app.
 

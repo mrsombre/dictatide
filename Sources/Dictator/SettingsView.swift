@@ -4,6 +4,7 @@ import SwiftUI
 
 struct SettingsView: View {
     @ObservedObject var dictation: Dictation
+    let showHelp: (Permission) -> Void
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private let coral = Color(red: 1, green: 0.38, blue: 0.28)
@@ -35,10 +36,10 @@ struct SettingsView: View {
             .overlay(RoundedRectangle(cornerRadius: 16).stroke(.primary.opacity(0.08)))
 
             if !dictation.hasAccessibility {
-                permission(Self.accessibilityName, "Detect the hotkey and paste text", pane: "Privacy_Accessibility")
+                permission(.accessibility, "Detect the hotkey and paste text")
             }
             if !dictation.hasMicrophone {
-                permission("Microphone", "Record your voice", pane: "Privacy_Microphone")
+                permission(.microphone, "Record your voice")
             }
             if let message = dictation.message {
                 Label(message, systemImage: "exclamationmark.triangle")
@@ -46,6 +47,17 @@ struct SettingsView: View {
             }
             Label("Speech stays on this Mac", systemImage: "lock.fill")
                 .font(.caption).foregroundStyle(.secondary)
+                .frame(maxWidth: .infinity, minHeight: 22)
+                .overlay(alignment: .trailing) {
+                    Button {
+                        showHelp(dictation.hasAccessibility && !dictation.hasMicrophone ? .microphone : .accessibility)
+                    } label: {
+                        Image(systemName: "questionmark.circle").font(.title2)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Permission setup help")
+                    .help("Show permission setup steps")
+                }
         }
         .padding(16)
         .frame(width: 448)
@@ -110,10 +122,6 @@ struct SettingsView: View {
         .frame(height: 56)
     }
 
-    private static var accessibilityName: String {
-        if #available(macOS 27.3, *) { return "System & App Protection Override" }
-        return "Accessibility"
-    }
 
     private var status: String {
         if dictation.isChoosingHotkey { return "Press a modifier key or F1–F20. Esc cancels." }
@@ -128,16 +136,17 @@ struct SettingsView: View {
         }
     }
 
-    private func permission(_ name: String, _ reason: String, pane: String) -> some View {
+    private func permission(_ permission: Permission, _ reason: String) -> some View {
         HStack {
             Image(systemName: "lock").foregroundStyle(.secondary)
             VStack(alignment: .leading, spacing: 2) {
-                Text(name).font(.callout)
+                Text(permission.title).font(.callout)
                 Text(reason).font(.caption).foregroundStyle(.secondary)
             }
             Spacer()
             Button("Allow…") {
-                NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?\(pane)")!)
+                showHelp(permission)
+                permission.openSettings()
             }
         }
         .padding(.horizontal, 8)

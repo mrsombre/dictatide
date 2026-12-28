@@ -6,12 +6,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let dictation = Dictation()
     private lazy var panel = PreviewPanel(dictation: dictation)
     private lazy var waves = WavesPanel(dictation: dictation)
+    private lazy var helpPanel = PermissionHelpPanel(dictation: dictation)
     private var window: NSWindow!
     private var statusItem: NSStatusItem!
     private var subscription: AnyCancellable?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        window = NSWindow(contentViewController: NSHostingController(rootView: SettingsView(dictation: dictation)))
+        let settings = SettingsView(dictation: dictation) { [weak self] permission in
+            guard let self else { return }
+            self.helpPanel.show(permission, beside: self.window)
+        }
+        window = NSWindow(contentViewController: NSHostingController(rootView: settings))
         window.title = "Dictator"
         window.titleVisibility = .hidden
         window.titlebarAppearsTransparent = true

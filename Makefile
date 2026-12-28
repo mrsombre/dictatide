@@ -9,6 +9,7 @@ build: $(VENDOR)
 	mkdir -p $(APP)/Contents/MacOS $(APP)/Contents/Resources/models
 	cp Resources/Info.plist $(APP)/Contents/
 	cp Resources/AppIcon.icns $(APP)/Contents/Resources/
+	ditto Resources/Help $(APP)/Contents/Resources/Help
 	cp .build/release/Dictator $(APP)/Contents/MacOS/
 	cp vendor/models/* $(APP)/Contents/Resources/models/
 	# The fixed requirement keeps the granted macOS permissions valid after a rebuild.
