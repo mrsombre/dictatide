@@ -25,7 +25,7 @@ Install Rust with [rustup](https://rustup.rs).
 ## Build and install
 
 ```bash
-git clone https://github.com/warm-vibes/dictator.git
+git clone https://github.com/mrsombre/dictator.git
 cd dictator
 make install
 ```

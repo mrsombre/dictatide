@@ -14,7 +14,7 @@ You need an Apple Silicon Mac, [Rust](https://rustup.rs) and the Xcode Command L
 SDK or later. The app runs on macOS 14 and later.
 
 ```bash
-git clone https://github.com/warm-vibes/dictator.git
+git clone https://github.com/mrsombre/dictator.git
 cd dictator
 make install
 ```
@@ -52,7 +52,7 @@ and Russian; select Ukrainian yourself. The menu bar icon opens this window and 
 
 ## Contributing
 
-Report bugs and propose changes in [GitHub Issues](https://github.com/warm-vibes/dictator/issues). For a bug,
+Report bugs and propose changes in [GitHub Issues](https://github.com/mrsombre/dictator/issues). For a bug,
 include the macOS version, the selected language and the steps that cause it. Before you open a pull request,
 run `make test`.
 
