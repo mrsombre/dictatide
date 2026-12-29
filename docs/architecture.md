@@ -5,8 +5,8 @@ the app calls through its C API.
 
 | Target | Role |
 |---|---|
-| `Dictator` | the app: hotkey, microphone, windows, paste |
-| `DictatorCore` | recognition: audio conversion, language detection, text assembly |
+| `DictaTide` | the app: hotkey, microphone, windows, paste |
+| `DictaTideCore` | recognition: audio conversion, language detection, text assembly |
 | `CTinyASR` | makes the C headers of TinyASR available to Swift and links the library |
 | `transcribe-file` | a command that recognizes a sound file; `make test` uses it |
 
@@ -33,5 +33,5 @@ audio and tries again each second until the result is reliable. Before it pastes
 the language again on the longer recording. If the first result was wrong, it recognizes the recording again in
 the correct language. After the first paste the language stays the same until the end of the dictation.
 
-Select other languages in Settings. Dictator loads the selected model in the background.
+Select other languages in Settings. DictaTide loads the selected model in the background.
 The app saves the selection after the model loads.

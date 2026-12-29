@@ -1,4 +1,4 @@
-APP := dist/Dictator.app
+APP := dist/DictaTide.app
 VENDOR := vendor/.stamp
 IDENTITY ?= -
 
@@ -10,10 +10,10 @@ build: $(VENDOR)
 	cp Resources/Info.plist $(APP)/Contents/
 	cp Resources/AppIcon.icns $(APP)/Contents/Resources/
 	ditto Resources/Help $(APP)/Contents/Resources/Help
-	cp .build/release/Dictator $(APP)/Contents/MacOS/
+	cp .build/release/DictaTide $(APP)/Contents/MacOS/
 	cp vendor/models/* $(APP)/Contents/Resources/models/
 	# The fixed requirement keeps the granted macOS permissions valid after a rebuild.
-	codesign --force --sign "$(IDENTITY)" --requirements '=designated => identifier "app.warmvibes.dictator"' $(APP)
+	codesign --force --sign "$(IDENTITY)" --requirements '=designated => identifier "app.warmvibes.dictatide"' $(APP)
 
 $(VENDOR): scripts/vendor.sh
 	./scripts/vendor.sh
@@ -24,13 +24,13 @@ run: build stop
 
 # Puts the app in the list of applications (Launchpad, Spotlight, Finder) and starts it from there.
 install: build stop
-	ditto $(APP) /Applications/Dictator.app
-	open /Applications/Dictator.app
+	ditto $(APP) /Applications/DictaTide.app
+	open /Applications/DictaTide.app
 
 stop:
-	@if pgrep -xq Dictator; then \
-		osascript -e 'quit application id "app.warmvibes.dictator"'; \
-		while pgrep -xq Dictator; do sleep 0.2; done; \
+	@if pgrep -xq DictaTide; then \
+		osascript -e 'quit application id "app.warmvibes.dictatide"'; \
+		while pgrep -xq DictaTide; do sleep 0.2; done; \
 	fi
 
 # Speaks a phrase with a macOS voice and recognizes it.

@@ -1,7 +1,7 @@
 // Runs a sound file through the same recognition as the app, in 100 ms pieces.
 // Prints "…" for the preview, "+" for finished sentences during the audio, "=" for the whole text.
 import AVFoundation
-import DictatorCore
+import DictaTideCore
 
 let arguments = CommandLine.arguments
 guard arguments.count >= 3 else {

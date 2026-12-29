@@ -30,7 +30,7 @@ final class PermissionHelpPanel: NSPanel {
     init(dictation: Dictation) {
         super.init(contentRect: .zero, styleMask: [.borderless],
                    backing: .buffered, defer: true)
-        title = "Dictator Help"
+        title = "DictaTide Help"
         isOpaque = false
         backgroundColor = .clear
         hasShadow = true
@@ -116,11 +116,11 @@ private struct PermissionHelp: View {
     @ViewBuilder private var microphoneSteps: some View {
         step(1, "Click **Open** above to go to **Privacy & Security → Microphone**.")
         screenshot("mic-panel", "Microphone in System Settings")
-        step(2, "Find **Dictator** in the list. Turn on the switch on the right.")
-        screenshot("mic-switch", "The Dictator microphone switch in the off position.")
-        Text("If Dictator is missing, reopen Dictator and click **Allow** when macOS asks for microphone access.")
+        step(2, "Find **DictaTide** in the list. Turn on the switch on the right.")
+        screenshot("mic-switch", "The DictaTide microphone switch in the off position.")
+        Text("If DictaTide is missing, reopen DictaTide and click **Allow** when macOS asks for microphone access.")
             .padding(.leading, 30)
-        step(3, "If macOS asks you to quit and reopen Dictator, follow the prompt.")
+        step(3, "If macOS asks you to quit and reopen DictaTide, follow the prompt.")
         if !dictation.hasAccessibility {
             step(4, "Select **Hotkey and paste** above to set up the other permission.")
         } else {
@@ -132,23 +132,23 @@ private struct PermissionHelp: View {
         step(1, "Click **Open** above to go to **\(Permission.accessibility.title)** in System Settings.")
         if #available(macOS 27.3, *) {
             screenshot("access-panel", "System & App Protection Override in Privacy & Security")
-            step(2, "Click **+** below the list. Select **Dictator** under **Recently Requested**.")
+            step(2, "Click **+** below the list. Select **DictaTide** under **Recently Requested**.")
             screenshot("access-add", "The plus button is at the bottom left of the list.")
-            Text("If Dictator is missing, select **Choose App…** and open **Dictator** in Applications.")
+            Text("If DictaTide is missing, select **Choose App…** and open **DictaTide** in Applications.")
                 .padding(.leading, 30)
-            step(3, "Check that the dialog names **Dictator**. Select **Override System Protections** only if you trust this copy.")
+            step(3, "Check that the dialog names **DictaTide**. Select **Override System Protections** only if you trust this copy.")
             screenshot("access-dialog", "Override System Protections is the button at the bottom left.")
-            Text("This gives Dictator control of your Mac and access to your data. **Choose Apps** limits access and prevents the hotkey from working in every app.")
+            Text("This gives DictaTide control of your Mac and access to your data. **Choose Apps** limits access and prevents the hotkey from working in every app.")
                 .font(.callout).foregroundStyle(.secondary)
             step(4, "Review each permission in the next dialog. If you agree, click **OK** next to each one, one at a time. Scroll down to see the full list.")
             step(5, "After you confirm every item, click **Allow System & App Protection Override**.")
         } else {
-            step(2, "If Dictator is missing, click **+** and open **Dictator** in Applications.")
-            step(3, "Turn on **Dictator** in the Accessibility list.")
+            step(2, "If DictaTide is missing, click **+** and open **DictaTide** in Applications.")
+            step(3, "Turn on **DictaTide** in the Accessibility list.")
         }
         if !dictation.hasMicrophone {
             Divider()
-            Text("Select **Microphone** above to allow Dictator to record your voice.")
+            Text("Select **Microphone** above to allow DictaTide to record your voice.")
         }
     }
 

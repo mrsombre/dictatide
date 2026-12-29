@@ -1,7 +1,7 @@
 import AppKit
 import AVFoundation
 import Carbon.HIToolbox
-import DictatorCore
+import DictaTideCore
 
 /// The state of the app: settings, permissions and the current dictation.
 final class Dictation: ObservableObject {

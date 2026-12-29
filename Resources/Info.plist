@@ -3,13 +3,13 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleExecutable</key>
-	<string>Dictator</string>
+	<string>DictaTide</string>
 	<key>CFBundleIconFile</key>
 	<string>AppIcon</string>
 	<key>CFBundleIdentifier</key>
-	<string>app.warmvibes.dictator</string>
+	<string>app.warmvibes.dictatide</string>
 	<key>CFBundleName</key>
-	<string>Dictator</string>
+	<string>DictaTide</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -19,6 +19,6 @@
 	<key>LSMinimumSystemVersion</key>
 	<string>14.0</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Dictator turns your speech into text on this Mac.</string>
+	<string>DictaTide turns your speech into text on this Mac.</string>
 </dict>
 </plist>

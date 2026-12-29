@@ -1,5 +1,5 @@
 import AppKit
-import DictatorCore
+import DictaTideCore
 import SwiftUI
 
 struct SettingsView: View {
@@ -71,7 +71,7 @@ struct SettingsView: View {
     private var header: some View {
         VStack(spacing: 12) {
             HStack {
-                Text("Dictator").font(.system(size: 20, weight: .bold, design: .rounded))
+                Text("DictaTide").font(.system(size: 20, weight: .bold, design: .rounded))
                 Spacer()
                 Toggle("Dictation", isOn: $dictation.isEnabled)
                     .toggleStyle(.switch).labelsHidden().tint(coral)

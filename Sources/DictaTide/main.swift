@@ -17,7 +17,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             self.helpPanel.show(permission, beside: self.window)
         }
         window = NSWindow(contentViewController: NSHostingController(rootView: settings))
-        window.title = "Dictator"
+        window.title = "DictaTide"
         window.titleVisibility = .hidden
         window.titlebarAppearsTransparent = true
         window.styleMask = [.titled, .closable]
@@ -25,10 +25,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         window.center()
 
         let appMenu = NSMenu()
-        appMenu.addItem(withTitle: "Hide Dictator", action: #selector(NSApplication.hide), keyEquivalent: "h")
+        appMenu.addItem(withTitle: "Hide DictaTide", action: #selector(NSApplication.hide), keyEquivalent: "h")
         appMenu.addItem(withTitle: "Close Window", action: #selector(NSWindow.performClose), keyEquivalent: "w")
         appMenu.addItem(.separator())
-        appMenu.addItem(withTitle: "Quit Dictator", action: #selector(NSApplication.terminate), keyEquivalent: "q")
+        appMenu.addItem(withTitle: "Quit DictaTide", action: #selector(NSApplication.terminate), keyEquivalent: "q")
         let mainMenu = NSMenu()
         let appItem = NSMenuItem()
         appItem.submenu = appMenu
@@ -60,12 +60,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         toggle.state = dictation.isEnabled ? .on : .off
         menu.addItem(withTitle: "Settings…", action: #selector(openWindow), keyEquivalent: "")
         menu.addItem(.separator())
-        menu.addItem(withTitle: "Quit Dictator", action: #selector(NSApplication.terminate), keyEquivalent: "q")
+        menu.addItem(withTitle: "Quit DictaTide", action: #selector(NSApplication.terminate), keyEquivalent: "q")
     }
 
     private func update(_ phase: Dictation.Phase, _ isEnabled: Bool) {
         let symbol = !isEnabled ? "mic.slash" : phase == .listening ? "mic.fill" : "mic"
-        statusItem.button?.image = NSImage(systemSymbolName: symbol, accessibilityDescription: "Dictator")
+        statusItem.button?.image = NSImage(systemSymbolName: symbol, accessibilityDescription: "DictaTide")
         if phase == .listening {
             panel.show()
         } else if phase == .idle {

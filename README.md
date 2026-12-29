@@ -1,11 +1,11 @@
-# Dictator
+# DictaTide
 
-Hold a key, speak, and release it: Dictator types your words into any macOS app, for example the input of
+Hold a key, speak, and release it: DictaTide types your words into any macOS app, for example the input of
 Claude Code.
 
 - **Private**: recognition runs on your Mac. No audio leaves the computer.
 - **Live**: the app inserts each finished sentence while you keep speaking.
-- Dictator supports **ten languages** including English, Russian, Ukrainian, German, French, Italian, Spanish, Portuguese,
+- DictaTide supports **ten languages** including English, Russian, Ukrainian, German, French, Italian, Spanish, Portuguese,
   Japanese and Chinese (Simplified or Traditional).
 - **Open source**: you build the app yourself from this repository.
 
@@ -15,8 +15,8 @@ You need an Apple Silicon Mac, [Rust](https://rustup.rs) and the Xcode Command L
 SDK or later. The app runs on macOS 14 and later.
 
 ```bash
-git clone https://github.com/mrsombre/dictator.git
-cd dictator
+git clone https://github.com/mrsombre/dictatide.git
+cd dictatide
 make install
 ```
 
@@ -41,7 +41,7 @@ access.
 Another key pressed while you hold the hotkey (a shortcut such as Right ⌘ + C) cancels the dictation. Sentences
 already inserted stay.
 
-The Dictator window sets the hotkey (a modifier key or F1–F20) and the language. *Auto* chooses between English
+The DictaTide window sets the hotkey (a modifier key or F1–F20) and the language. *Auto* chooses between English
 and Russian. Select other languages manually. The menu bar icon opens this window and turns dictation on and off.
 
 ## Documentation
@@ -53,13 +53,13 @@ and Russian. Select other languages manually. The menu bar icon opens this windo
 
 ## Contributing
 
-Report bugs and propose changes in [GitHub Issues](https://github.com/mrsombre/dictator/issues). For a bug,
+Report bugs and propose changes in [GitHub Issues](https://github.com/mrsombre/dictatide/issues). For a bug,
 include the macOS version, the selected language and the steps that cause it. Before you open a pull request,
 run `make test`.
 
 ## License
 
-The source code of Dictator has the [MIT license](LICENSE).
+The source code of DictaTide has the [MIT license](LICENSE).
 
 Speech recognition uses [TinyASR](https://github.com/dkaraush/tinyasr) (GPL-3.0-or-later), which the build
 downloads and links into the app. If you give a built app to other people, you must follow GPL-3.0. See

@@ -1,5 +1,5 @@
 import AVFoundation
-import DictatorCore
+import DictaTideCore
 
 /// Records the default input device. Use it from one serial queue.
 final class Microphone {

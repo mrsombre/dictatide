@@ -1,6 +1,6 @@
-# Build Dictator
+# Build DictaTide
 
-Dictator has no ready-made download. You build the app from source on your own Mac.
+DictaTide has no ready-made download. You build the app from source on your own Mac.
 
 ## Requirements
 
@@ -25,12 +25,12 @@ Install Rust with [rustup](https://rustup.rs).
 ## Build and install
 
 ```bash
-git clone https://github.com/mrsombre/dictator.git
-cd dictator
+git clone https://github.com/mrsombre/dictatide.git
+cd dictatide
 make install
 ```
 
-`make install` builds the app, copies it to `/Applications/Dictator.app` and starts it. Then
+`make install` builds the app, copies it to `/Applications/DictaTide.app` and starts it. Then
 [give the app its permissions](permissions.md).
 
 The first build does these steps:
@@ -47,7 +47,7 @@ Later builds use the files in `vendor/` and need no internet access.
 
 | Command | Does |
 |---|---|
-| `make build` | builds `dist/Dictator.app` |
+| `make build` | builds `dist/DictaTide.app` |
 | `make run` | builds the app and starts it from `dist/` |
 | `make install` | builds the app, copies it to `/Applications` and starts it |
 | `make test` | speaks phrases with macOS voices and checks the recognized text |
@@ -78,7 +78,7 @@ Use `auto`, `en`, `ru`, `uk`, `de`, `fr`, `it`, `es`, `pt`, `ja`, `zh-Hans` or `
 ## Signing
 
 By default the app is signed ad hoc, so you need no Apple developer account. The signing requirement
-checks only the bundle identifier `app.warmvibes.dictator`. macOS then keeps the permissions after a
+checks only the bundle identifier `app.warmvibes.dictatide`. macOS then keeps the permissions after a
 rebuild, but any app with the same identifier gets them too.
 
 To close this gap:
@@ -92,7 +92,7 @@ make install IDENTITY="<certificate name>"
 
 ## Uninstall
 
-1. Quit Dictator.
-2. Move `/Applications/Dictator.app` to the Trash.
-3. Remove Dictator from the lists in System Settings → Privacy & Security.
-4. Delete the saved settings: `defaults delete app.warmvibes.dictator`.
+1. Quit DictaTide.
+2. Move `/Applications/DictaTide.app` to the Trash.
+3. Remove DictaTide from the lists in System Settings → Privacy & Security.
+4. Delete the saved settings: `defaults delete app.warmvibes.dictatide`.

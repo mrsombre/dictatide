@@ -33,11 +33,11 @@ To use another TinyASR version, change `COMMIT` in `scripts/vendor.sh` and run `
 
 ## What the licenses mean for you
 
-- **The source code of Dictator** has the [MIT license](../LICENSE).
+- **The source code of DictaTide** has the [MIT license](../LICENSE).
 - **A build for yourself** has no extra conditions. GPL-3.0 lets you build, change and run the app
   privately.
 - **A built app that you give to other people** contains TinyASR, so you must distribute the whole app under
-  GPL-3.0. Include the license text and offer the complete source code: Dictator, TinyASR at the version you
-  used, and the build scripts. Keep the copyright notices of Dictator and Silero VAD.
+  GPL-3.0. Include the license text and offer the complete source code: DictaTide, TinyASR at the version you
+  used, and the build scripts. Keep the copyright notices of DictaTide and Silero VAD.
 
 This page is a summary and not legal advice. The license texts have priority.

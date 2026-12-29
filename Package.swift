@@ -2,7 +2,7 @@
 import PackageDescription
 
 let package = Package(
-    name: "Dictator",
+    name: "DictaTide",
     platforms: [.macOS(.v14)],
     targets: [
         .target(
@@ -12,8 +12,8 @@ let package = Package(
                 .linkedLibrary("tinyasr"),
             ]
         ),
-        .target(name: "DictatorCore", dependencies: ["CTinyASR"]),
-        .executableTarget(name: "Dictator", dependencies: ["DictatorCore"]),
-        .executableTarget(name: "transcribe-file", dependencies: ["DictatorCore"]),
+        .target(name: "DictaTideCore", dependencies: ["CTinyASR"]),
+        .executableTarget(name: "DictaTide", dependencies: ["DictaTideCore"]),
+        .executableTarget(name: "transcribe-file", dependencies: ["DictaTideCore"]),
     ]
 )
